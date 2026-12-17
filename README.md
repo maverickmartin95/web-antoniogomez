@@ -280,7 +280,10 @@ No requiere instalación de dependencias, build, ni servidor.
 | **Rol** | Asesor de Seguros Generali |
 | **Teléfono / WhatsApp** | +34 692 833 640 |
 | **Email** | agomezbseguros@gmail.com |
+| **NIF** | 77142834Y |
+| **Domicilio profesional** | Camino de Ronda, 63, bajo, Granada |
 | **Ubicación** | Granada, España (atiende toda España) |
+| **Tipo de agente** | Agente exclusivo de Generali España |
 | **Nº Autorización DGS** | C046777142834Y |
 
 ---
@@ -290,3 +293,4 @@ No requiere instalación de dependencias, build, ni servidor.
 - [ ] Añadir campos de la calculadora para Salud, Empresas y Responsabilidad Civil
 - [ ] Añadir fotos reales en las tarjetas de `segurosYprotecciones.html`
 - [ ] Añadir email de contacto de Antonio cuando esté disponible
+- [ ] Confirmar con abogado el plazo de conservación de datos en `pages/privacidad.html` (sigue marcado como PENDIENTE)
