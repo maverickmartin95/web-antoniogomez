@@ -1,4 +1,58 @@
-@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;1,400&family=DM+Sans:wght@300;400;500&display=swap');
+/* ── FUENTES (alojadas en la propia web: no se envía la IP del visitante a Google) ──
+   Playfair Display y DM Sans · licencia SIL Open Font License 1.1 */
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url('../src/fonts/dm-sans-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  font-style: normal;
+  font-weight: 300 500;
+  font-display: swap;
+  src: url('../src/fonts/dm-sans-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../src/fonts/playfair-display-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400 500;
+  font-display: swap;
+  src: url('../src/fonts/playfair-display-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../src/fonts/playfair-display-italic-latin-ext.woff2') format('woff2');
+  unicode-range: U+0100-02BA, U+02BD-02C5, U+02C7-02CC, U+02CE-02D7, U+02DD-02FF, U+0304, U+0308, U+0329, U+1D00-1DBF, U+1E00-1E9F, U+1EF2-1EFF, U+2020, U+20A0-20AB, U+20AD-20C4, U+2113, U+2C60-2C7F, U+A720-A7FF;
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('../src/fonts/playfair-display-italic-latin.woff2') format('woff2');
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
 
 *,
 *::before,
@@ -231,7 +285,7 @@ nav {
   width: 6px;
   height: 6px;
   border-radius: 50%;
-  background: #2217c2;
+  background: #9d0000;
   display: inline-block;
   flex-shrink: 0;
 }
@@ -1353,4 +1407,228 @@ h2.resultado {
   border-color: #C21B17 !important;
   background-color: #fff8f8 !important;
   box-shadow: 0 0 0 3px rgba(194, 27, 23, 0.1);
+}
+/* ─────────────────────────────────────────────
+   BANNER DE COOKIES
+───────────────────────────────────────────── */
+.cookie-banner {
+  position: fixed;
+  left: 20px;
+  bottom: 20px;
+  max-width: 420px;
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 16px;
+  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.15);
+  padding: 22px 24px;
+  z-index: 1000;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  animation: calcFadeIn 0.3s ease;
+}
+
+.cookie-banner-titulo {
+  font-family: 'Playfair Display', Georgia, serif;
+  font-size: 1.1rem;
+  color: #111;
+  margin: 0 0 8px;
+}
+
+.cookie-banner-texto {
+  font-size: 0.82rem;
+  line-height: 1.55;
+  color: #666;
+  font-weight: 300;
+  margin: 0 0 16px;
+}
+
+.cookie-banner-texto a {
+  color: var(--red);
+}
+
+.cookie-banner-acciones {
+  display: flex;
+  gap: 10px;
+}
+
+/* Ambos botones con el mismo peso visual (criterio AEPD) */
+.cookie-btn {
+  flex: 1;
+  font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 14px;
+  font-weight: 500;
+  padding: 10px 16px;
+  border-radius: 30px;
+  border: 1.5px solid var(--red);
+  background: var(--red);
+  color: white;
+  cursor: pointer;
+  transition: background 0.2s;
+}
+
+.cookie-btn:hover {
+  background: var(--red-dark);
+  border-color: var(--red-dark);
+}
+
+@media (max-width: 560px) {
+  .cookie-banner {
+    left: 12px;
+    right: 12px;
+    bottom: 12px;
+    max-width: none;
+  }
+}
+
+/* ─────────────────────────────────────────────
+   ENLACES LEGALES (FOOTER)
+───────────────────────────────────────────── */
+.footer-legal {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.75rem;
+  color: #bbb;
+  text-align: center;
+  margin: 12px 0 0;
+}
+
+.footer-legal a {
+  color: #999;
+  text-decoration: none;
+}
+
+.footer-legal a:hover {
+  color: var(--red);
+  text-decoration: underline;
+}
+
+.footer-legal-bar {
+  padding: 24px;
+  background: white;
+}
+
+/* Aviso de privacidad en la calculadora */
+.calc-privacidad {
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.72rem;
+  color: #999;
+  text-align: center;
+  line-height: 1.5;
+  margin: 16px auto 0;
+  max-width: 460px;
+  font-weight: 300;
+}
+
+.calc-privacidad a {
+  color: var(--red);
+}
+
+/* ─────────────────────────────────────────────
+   PÁGINAS LEGALES
+───────────────────────────────────────────── */
+.legal-content {
+  max-width: 760px;
+  margin: 0 auto 80px;
+  padding: 0 24px;
+  font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 0.95rem;
+  line-height: 1.7;
+  color: #444;
+  font-weight: 300;
+}
+
+.legal-content h2 {
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: #111;
+  margin: 40px 0 12px;
+}
+
+.legal-content h3 {
+  font-family: 'DM Sans', 'Helvetica Neue', Helvetica, Arial, sans-serif;
+  font-size: 1rem;
+  font-weight: 500;
+  color: #222;
+  margin: 24px 0 8px;
+}
+
+.legal-content p,
+.legal-content ul {
+  margin: 0 0 14px;
+}
+
+.legal-content ul {
+  padding-left: 20px;
+}
+
+.legal-content li {
+  margin-bottom: 6px;
+}
+
+.legal-content strong {
+  font-weight: 500;
+  color: #222;
+}
+
+.legal-content a {
+  color: var(--red);
+}
+
+.legal-datos {
+  background: white;
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 20px 24px;
+  margin: 0 0 20px;
+}
+
+.legal-datos dt {
+  font-weight: 500;
+  color: #222;
+}
+
+.legal-datos dd {
+  margin: 0 0 10px;
+}
+
+.legal-tabla {
+  width: 100%;
+  border-collapse: collapse;
+  margin: 0 0 20px;
+  font-size: 0.85rem;
+  background: white;
+}
+
+.legal-tabla th,
+.legal-tabla td {
+  border: 1px solid rgba(0, 0, 0, 0.1);
+  padding: 10px 12px;
+  text-align: left;
+  vertical-align: top;
+}
+
+.legal-tabla th {
+  background: var(--cream-dark);
+  font-weight: 500;
+  color: #222;
+}
+
+.legal-actualizado {
+  font-size: 0.8rem;
+  color: #999;
+  margin-top: 40px;
+}
+
+/* Marca los datos que faltan por completar (quitar al rellenarlos) */
+.legal-pendiente {
+  background: #fff3cd;
+  color: #8a6d00;
+  padding: 0 4px;
+  border-radius: 4px;
+  font-weight: 500;
+}
+
+@media (max-width: 560px) {
+  .legal-tabla {
+    display: block;
+    overflow-x: auto;
+  }
 }

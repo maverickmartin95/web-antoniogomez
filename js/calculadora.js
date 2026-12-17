@@ -15,7 +15,6 @@ const camposPorSeguro = {
     { id: 'otras_garantias', label: 'Otras garantías', type: 'select', opciones: ['Sí', 'No'] },
   ],
   hogar: [
-    { id: 'dni', label: 'Número de DNI', type: 'text', placeholder: '12345678A' },
     { id: 'fecha_nacimiento', label: 'Fecha de nacimiento', type: 'date' },
     { id: 'direccion', label: 'Dirección', type: 'text', placeholder: 'Calle Mayor, 1' },
     { id: 'codigo_postal', label: 'Código postal', type: 'text', placeholder: '18001' },
@@ -27,7 +26,6 @@ const camposPorSeguro = {
     { id: 'num_asegurados', label: 'Número de asegurados', type: 'number', placeholder: '1' },
   ],
   coche: [
-    { id: 'dni', label: 'Número de DNI', type: 'text', placeholder: '12345678A' },
     { id: 'nombre_apellidos', label: 'Nombre y apellidos', type: 'text', placeholder: 'Antonio Gómez' },
     { id: 'fecha_nacimiento', label: 'Fecha de nacimiento', type: 'date' },
     { id: 'fecha_carnet', label: 'Fecha de carnet', type: 'date' },
@@ -37,7 +35,6 @@ const camposPorSeguro = {
     { id: 'ultimos_5_poliza', label: 'Últimos 5 dígitos póliza anterior', type: 'text', placeholder: '12345' },
   ],
   moto: [
-    { id: 'dni', label: 'Número de DNI', type: 'text', placeholder: '12345678A' },
     { id: 'nombre_apellidos', label: 'Nombre y apellidos', type: 'text', placeholder: 'Antonio Gómez' },
     { id: 'fecha_nacimiento', label: 'Fecha de nacimiento', type: 'date' },
     { id: 'fecha_carnet', label: 'Fecha de carnet', type: 'date' },
@@ -51,6 +48,9 @@ const camposPorSeguro = {
     { id: 'fecha_nacimiento', label: 'Fecha de nacimiento', type: 'date' },
     { id: 'codigo_postal', label: 'Código postal', type: 'text', placeholder: '18001' },
   ],
+  // ⚠️ AVISO LEGAL: no añadir preguntas sobre enfermedades, tratamientos u otros datos de salud.
+  // Son datos de categoría especial (art. 9 RGPD): exigirían consentimiento explícito y no deben
+  // viajar en la URL de WhatsApp. Pedir solo datos básicos (edad, código postal, nº de asegurados...).
   salud: [],
   empresas: [],
   'responsabilidad-civil': [],

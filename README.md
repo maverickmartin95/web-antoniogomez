@@ -40,7 +40,7 @@ Web estática de una página principal (`index.html`) con páginas secundarias p
 - **HTML5** — semántico, sin frameworks
 - **CSS3** — variables CSS, Flexbox, Grid, animaciones
 - **JavaScript vanilla** — sin dependencias
-- **Google Fonts** — Playfair Display + DM Sans (via `@import` en `styles.css`)
+- **Fuentes** — Playfair Display + DM Sans, **alojadas en `src/fonts/`** (no usar Google Fonts por CDN: enviaría la IP de los visitantes a Google sin consentimiento)
 - **Google Analytics** — G-WHWX365FH4
 - **Vercel** — despliegue continuo desde GitHub
 
@@ -56,13 +56,17 @@ web-antoniogomez/
 ├── pages/
 │   ├── sobreMi.html                  → Página sobre Antonio
 │   ├── segurosYprotecciones.html     → Listado de los 9 seguros
-│   └── seguro.html                   → Detalle dinámico de cada seguro (?id=)
+│   ├── seguro.html                   → Detalle dinámico de cada seguro (?id=)
+│   ├── avisoLegal.html               → Aviso legal (LSSI + datos de distribuidor de seguros)
+│   ├── privacidad.html               → Política de privacidad (RGPD)
+│   └── cookies.html                  → Política de cookies
 │
 ├── css/
 │   └── styles.css                    → Estilos globales compartidos por todas las páginas
 │
 ├── js/
 │   ├── calculadora.js                → Lógica del formulario de captación de datos
+│   ├── cookies.js                    → Banner de cookies; carga Google Analytics solo si se acepta
 │   └── script.js                     → Datos de los 9 seguros (objeto JS centralizado)
 │
 ├── src/
@@ -188,9 +192,9 @@ Paso 3 → Revisar resumen y enviar a WhatsApp
 | Seguro | Campos |
 |---|---|
 | **Vida** | Sexo, fecha nacimiento, código postal, capital fallecimiento, capital invalidez, capital enf. graves, otras garantías |
-| **Hogar** | DNI, fecha nacimiento, dirección, código postal |
+| **Hogar** | Fecha nacimiento, dirección, código postal |
 | **Decesos** | Sexo, fecha nacimiento, código postal, nº asegurados |
-| **Coche** | DNI, nombre y apellidos, fecha nacimiento, fecha carnet, código postal, matrícula, modelo, últimos 5 dígitos póliza anterior |
+| **Coche** | Nombre y apellidos, fecha nacimiento, fecha carnet, código postal, matrícula, modelo, últimos 5 dígitos póliza anterior |
 | **Moto** | Igual que coche (modelo adaptado) |
 | **Accidentes** | Sexo, fecha nacimiento, código postal |
 | **Salud** | Pendiente — sin campos aún |
@@ -212,7 +216,8 @@ Paso 3 → Revisar resumen y enviar a WhatsApp
 - ID: `G-WHWX365FH4`
 - Cuenta: `agomezbseguros@gmail.com`
 - Panel: [analytics.google.com](https://analytics.google.com)
-- Instalado en las 4 páginas
+- Se carga desde `js/cookies.js` **solo si el usuario acepta las cookies** en el banner (no poner el snippet de `gtag` directamente en el `<head>`)
+- Cada página incluye `<script src="(../)js/cookies.js" data-politica="(ruta a cookies.html)">`
 
 ### Redes sociales
 | Red | URL |
